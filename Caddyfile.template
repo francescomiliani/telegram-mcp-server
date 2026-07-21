@@ -18,6 +18,12 @@
     handle {
         reverse_proxy 127.0.0.1:8765 {
             flush_interval -1
+            # The mcp 1.8+ Starlette app has TrustedHostMiddleware that
+            # rejects any Host header not matching its bind address.
+            # HF Spaces proxies with Host: fmilianireply-telegram-mcp.hf.space,
+            # which Starlette then 421s. Force the Host to the bind address
+            # so the upstream accepts the request.
+            header_up Host "127.0.0.1:8765"
         }
     }
 }
