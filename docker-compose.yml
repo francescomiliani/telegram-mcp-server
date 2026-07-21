@@ -1,0 +1,16 @@
+services:
+  telegram-mcp:
+    build: .
+    image: telegram-mcp:local
+    container_name: telegram-mcp
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "7860:7860"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; req=urllib.request.Request('http://127.0.0.1:7860/', headers={'Authorization': f'Bearer {__import__(\"os\").environ[\"MCP_BEARER_TOKEN\"]}'}); urllib.request.urlopen(req)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s

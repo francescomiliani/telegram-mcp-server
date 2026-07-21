@@ -1,0 +1,23 @@
+# Caddy reverse proxy in front of the Telegram MCP HTTP server.
+# Rendered from this template by start.sh: ${MCP_BEARER_TOKEN} is
+# substituted at container start from the HF Secret / runtime env.
+
+:7860 {
+    log {
+        output stdout
+        level INFO
+    }
+
+    @unauthorized not header Authorization "Bearer ${MCP_BEARER_TOKEN}"
+    handle @unauthorized {
+        respond "Unauthorized\n" 401 {
+            close
+        }
+    }
+
+    handle {
+        reverse_proxy 127.0.0.1:8765 {
+            flush_interval -1
+        }
+    }
+}

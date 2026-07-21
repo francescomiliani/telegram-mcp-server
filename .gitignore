@@ -1,0 +1,19 @@
+# Local development
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Secrets and runtime data — NEVER commit
+.env
+*.session
+*.session-journal
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Backup of previous project version
+.telegram-mcp-server.bak.*
